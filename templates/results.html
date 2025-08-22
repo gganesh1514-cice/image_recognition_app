@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h2>Results</h2>
+    
+    <div class="result-container">
+        <div class="image-section">
+            <h3>Query Image:</h3>
+            <img src="{{ url_for('static', filename='uploads/' + query_image.split('/')[-1]) }}" alt="Query Image">
+        </div>
+        
+        <div class="result-section">
+            {% if is_present %}
+                <div class="match-success">
+                    <h3>Match Found!</h3>
+                    <p>Best match: <strong>{{ best_match.split('/')[-1] }}</strong></p>
+                    <p>Similarity score: <strong>{{ "%.2f"|format(similarity * 100) }}%</strong></p>
+                    <img src="{{ url_for('static', filename='uploads/' + best_match.split('/')[-1]) }}" alt="Best Match">
+                </div>
+            {% else %}
+                <div class="match-failure">
+                    <h3>No Match Found</h3>
+                    <p>Highest similarity score: <strong>{{ "%.2f"|format(similarity * 100) }}%</strong></p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+    
+    <a href="{{ url_for('dashboard') }}" class="btn">Try Another Image</a>
+    <a href="{{ url_for('logout') }}" class="logout-link">Logout</a>
+{% endblock %}
